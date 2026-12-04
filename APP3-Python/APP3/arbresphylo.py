@@ -27,8 +27,10 @@ def analyse_arbre_rec(a:Noeud):
 
 def analyse_arbre (a:Arbre):
     if a:
+        affiche_arbre(a)
         return analyse_arbre_rec(a)
     return (0, 0)
+
 
 
 
@@ -38,9 +40,8 @@ def analyse_arbre (a:Arbre):
 # Renvoie None si l'espèce n'est pas présente, la liste des
 # caractéristiques de l'espèce sinon.
 def recherche_espece_rec(a:Noeud, s):
-    if a.valeur == s:
-        if not (a.gauche or a.droit): # verife que c'est une feuille
-            return True, []
+    if a.valeur == s and not a.gauche and not a.droit:
+        return True, []
     
     if a.gauche:
         gauche = recherche_espece_rec(a.gauche, s)
@@ -60,18 +61,15 @@ def recherche_espece_rec(a:Noeud, s):
 def recherche_espece(a, s):
     if a:
         result = recherche_espece_rec(a, s)
-        print(result)
     else:
         return
 
     if result[0]:
-        n = len(result[1])
-        result[1].append(str(n))
+        print("Result : ", result)
         result[1].reverse()
-        for i in range(1, len(result[1])):
-            result[1][i] = None # il y a un probleme avec les tests
-        
-        return result[1]
+        envoi = [None for i in range(len(result[1])+1)]
+        envoi[0] = str(len(result[1]))
+        return envoi
 
     return
     
@@ -86,8 +84,13 @@ def recherche_espece(a, s):
 # Renvoie l'arbre dans lequel l'espèce a été ajoutée.
 # tete est la premiere cellule d'une liste chainee contenant la sequence des 
 # caracteristiques de l'espece.
+def ajouter_espece_rec(a, espece, cel):
+    
+
+    return
+
 def ajouter_espece(a, espece, tete):
-    print ("<<<<< ajouter à compléter (arbresphylo.py) >>>>>")
+
     pass
 
 # ACTE III-B

@@ -10,8 +10,8 @@ from common_test import *
 # Changer pour un autre fichiers .test du répertoire tests_acte1/ pour lancer 
 # un autre test.
 
-# a_tester = "acte1_arbre-simple.test"   # lance un seul test
-a_tester = ""                        # lance tous les tests
+a_tester = "acte1_arbre-simple.test"   # lance un seul test
+# a_tester = ""                        # lance tous les tests
 
 
 def test_file(nomfichier):

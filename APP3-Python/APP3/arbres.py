@@ -25,9 +25,33 @@ class Noeud:
         self.gauche = g
         self.droit = d
 
+
+def affiche_arbre_rec(a:Noeud, file):
+    if a == None:
+        return
+
+    if a.gauche:
+        file.write(f"{a.valeur} -> {a.gauche.valeur} [label = \"non\"]\n")
+        affiche_arbre_rec(a.gauche, file)
+
+    if a.droit:
+        file.write(f"{a.valeur} -> {a.droit.valeur} [label = \"oui\"]\n")
+        affiche_arbre_rec(a.droit, file)
+
+
+
+
 def affiche_arbre(a,level=0):
-    pass
-    # À compléter
+    file = open("./output/arbres.dot", "w")
+    file.write("digraph arbre {\n")
+    affiche_arbre_rec(a, file)
+    
+    file.write("}")
+    file.close()
+    return
+
+
+
 
 class Arbre(Noeud):
     """

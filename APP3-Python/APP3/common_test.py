@@ -170,6 +170,6 @@ def run_acte(num_acte, nom_acte, fun_test, a_tester):
         do_all_tests = True
 
     if do_all_tests:
-        test_all(fun_test)
+        test_all(fun_test, num_acte, nom_acte)
     else:
         fun_test(os.path.join(dir_acte, a_tester))
