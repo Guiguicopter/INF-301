@@ -68,6 +68,7 @@ def test_file(nomfichier):
         else:
             # nombre_carac = int(f.readline())
             expected_caracs = f.readline().split()
+            print(expected_caracs, caracs)
             return test_list_carac(expected_caracs, caracs)
         return True
 

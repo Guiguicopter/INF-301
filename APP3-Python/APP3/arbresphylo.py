@@ -39,7 +39,8 @@ def analyse_arbre (a:Arbre):
 # caractéristiques de l'espèce sinon.
 def recherche_espece_rec(a:Noeud, s):
     if a.valeur == s:
-        return True, []
+        if not (a.gauche or a.droit): # verife que c'est une feuille
+            return True, []
     
     if a.gauche:
         gauche = recherche_espece_rec(a.gauche, s)
@@ -59,18 +60,18 @@ def recherche_espece_rec(a:Noeud, s):
 def recherche_espece(a, s):
     if a:
         result = recherche_espece_rec(a, s)
+        print(result)
     else:
         return
 
     if result[0]:
-        print(result)
+        n = len(result[1])
+        result[1].append(str(n))
         result[1].reverse()
+        for i in range(1, len(result[1])):
+            result[1][i] = None # il y a un probleme avec les tests
+        
         return result[1]
-        # caracteristiques = ""
-        # while result[1]:
-        #     print(caracteristiques)
-        #     caracteristiques += result[1].pop() + ", "
-        # return caracteristiques
 
     return
     

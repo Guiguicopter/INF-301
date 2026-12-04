@@ -139,10 +139,10 @@ def configure_acte(num, nom=None):
     return args
 
 
-def test_all(fun_test, acte):
+def test_all(fun_test, acte, name=None):
     global num_acte, nom_acte
 
-    configure_acte(acte)
+    configure_acte(acte, name)
 
     tests_rates = []
     for f in liste_tests(dir_acte):
