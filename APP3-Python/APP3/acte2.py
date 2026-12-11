@@ -11,7 +11,7 @@ from common_test import *
 # selon vos besoins
 
 # Passer cette variable à True pour lancer tous les tests de l'acte
-do_all_test = True
+do_all_test = False
 
 # Ecrire en dur le nom de fichier à tester
 nomfichier = None
@@ -66,13 +66,14 @@ def test_file(nomfichier):
             ok(f"{espece_a_chercher} n'est pas present dans {nom_fichier_arbre}, comme prévu")
             return True
         else:
-            # nombre_carac = int(f.readline())
+            nombre_carac = int(f.readline())
             expected_caracs = f.readline().split()
-            print(expected_caracs, caracs)
             return test_list_carac(expected_caracs, caracs)
         return True
 
 if do_all_test:
-    test_all(test_file, acte=2)
+    sys.argv = [sys.argv[0]]
+    configure_acte(2, "II")
+    test_all(test_file)
 else:
     test_file(nomfichier)

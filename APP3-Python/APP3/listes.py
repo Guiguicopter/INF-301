@@ -58,10 +58,11 @@ class Sequence:
     def afficher(self):
         cel = self.tete
         while cel is not None:
-            print(cel)
+            print(cel.valeur, end=" -> ")
             cel = cel.suivant
+        print("None")
 
-    def contient(self, valeur):
+    def contient(self, valeur): # merci
         cel = self.tete
         while cel is not None:
             if (cel.valeur == valeur):

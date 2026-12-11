@@ -139,10 +139,8 @@ def configure_acte(num, nom=None):
     return args
 
 
-def test_all(fun_test, acte, name=None):
+def test_all(fun_test):
     global num_acte, nom_acte
-
-    configure_acte(acte, name)
 
     tests_rates = []
     for f in liste_tests(dir_acte):
@@ -170,6 +168,6 @@ def run_acte(num_acte, nom_acte, fun_test, a_tester):
         do_all_tests = True
 
     if do_all_tests:
-        test_all(fun_test, num_acte, nom_acte)
+        test_all(fun_test)
     else:
         fun_test(os.path.join(dir_acte, a_tester))

@@ -1,9 +1,3 @@
-def affiche_arbre(a,level=0):
-    file = open("arbres.dot", "w")
-    file.write("digraph arbre {\n")
-    file.write("[\"haha\"]")
-    
-    file.close()
-    return
+liste = [1, 2, 3, 4, 1, 2, 3]
 
-affiche_arbre(1)
+print(liste[:7])

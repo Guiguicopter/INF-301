@@ -97,6 +97,8 @@ def test_file(nomfichier):
         return True
 
 if do_all_test:
-    test_all(test_file, acte=3, name="3-A")
+    sys.argv = [sys.argv[0]]
+    configure_acte(3, "III-A")
+    test_all(test_file)
 else:
     test_file(nomfichier)

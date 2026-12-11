@@ -63,13 +63,11 @@ def recherche_espece(a, s):
         result = recherche_espece_rec(a, s)
     else:
         return
-
+    
     if result[0]:
         print("Result : ", result)
         result[1].reverse()
-        envoi = [None for i in range(len(result[1])+1)]
-        envoi[0] = str(len(result[1]))
-        return envoi
+        return result[1]
 
     return
     
@@ -84,14 +82,47 @@ def recherche_espece(a, s):
 # Renvoie l'arbre dans lequel l'espèce a été ajoutée.
 # tete est la premiere cellule d'une liste chainee contenant la sequence des 
 # caracteristiques de l'espece.
-def ajouter_espece_rec(a, espece, cel):
-    
+def ajouter_espece_rec(a, espece, tete):
+    if a is None :
+        if tete is None :
+            a = Noeud(espece)
+            return a
+        
+        else :
+            a = Noeud(tete.valeur)
+            a.droit = ajouter_espece_rec(a.droit, espece, tete.suivant)
+            return a
+        
+    elif a.droit is None and a.gauche is None :
+        if tete is None :
+            print ("Ne peut ajouter", espece, ": possède les mêmes caractéristiques que ", a.valeur)
+            return a
 
-    return
+        else :
+            a.gauche = Noeud(a.valeur)
+            a.valeur = tete.valeur
+            a.droit = ajouter_espece_rec(a.droit,espece, tete.suivant)
+            return a
+        
+    else :
+        if tete is None :
+            a.gauche = ajouter_espece_rec(a.gauche, espece, tete)
+            return a
 
-def ajouter_espece(a, espece, tete):
+        else :
+            if a.valeur == tete.valeur :
+                a.droit = ajouter_espece_rec(a.droit, espece, tete.suivant)
+                return a
+            else :
+                a.gauche = ajouter_espece_rec(a.gauche, espece, tete)
+                return a
 
-    pass
+def ajouter_espece(a, espece, tete : Sequence):
+    affiche_arbre(a, "./output/avant.dot")
+    resultat = ajouter_espece_rec(a, espece, tete)
+    affiche_arbre(a, "./output/apres.dot")
+    return resultat
+
 
 # ACTE III-B
 # Doit afficher la liste des caractéristiques niveau par niveau, de gauche
@@ -99,3 +130,46 @@ def ajouter_espece(a, espece, tete):
 def afficher_par_niveau(a):
     print("<<<<< à compléter : afficher_par_niveau (arbresphylo.py) >>>>>")
     pass
+
+
+# ACTE IV
+# =======
+
+def dernier_carac_commun(a : Arbre, especes : Sequence):
+    if not especes.tete:
+        print("especes est vide")
+        return []
+    
+    cel = especes.tete
+    liste_carac = recherche_espece(a, cel.valeur)
+
+    commun = liste_carac
+    cel = cel.suivant
+
+    while cel and commun!=[]:
+        print(commun)
+    
+        liste_carac = recherche_espece(a, cel.valeur)
+        i=0
+        while commun[i] == liste_carac[i] and i < max(len(commun), len(liste_carac)):
+            i+=1
+        
+        commun = commun[:i]
+        cel = cel.suivant
+    return commun
+
+
+def transformer_liste_seq(liste):
+    seq = Sequence()
+    cel = seq.tete
+    for i in liste:
+        cel = Noeud(i)
+        cel = cel.suivant
+    return seq
+
+
+def ajouter_carac(a : Arbre, carac, especes : Sequence):
+
+    print(dernier_carac_commun(a, especes))
+
+    return a, True

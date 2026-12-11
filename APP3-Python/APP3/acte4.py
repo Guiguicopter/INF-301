@@ -14,8 +14,7 @@ from common_test import *
 do_all_test = False
 
 # Ecrire en dur le nom de fichier à tester
-nomfichier = None
-
+nomfichier = "./tests_acte4/acte4_arbre-simple.test_2"
 
 def help():
     print ("Usage: ", sys.argv[0], " [-d] <file>")
@@ -105,9 +104,12 @@ def test_file(nomfichier):
             
 
 if do_all_test:
+    sys.argv = [sys.argv[0]]
+    configure_acte("4", "IV")
     tests_rates = []
-    for f in os.listdir("tests_acte4"):
-        if not test_file("tests_acte4/" + f):
+    for test_path in liste_tests(dir_acte):
+        f = os.path.basename(test_path)
+        if not test_file(test_path):
             tests_rates.append(f)
     if not tests_rates:
         print("\033[0;32mSuccès \033[0m: Aucune Erreur sur l'acte 4 !")

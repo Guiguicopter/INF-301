@@ -37,12 +37,17 @@ def affiche_arbre_rec(a:Noeud, file):
     if a.droit:
         file.write(f"{a.valeur} -> {a.droit.valeur} [label = \"oui\"]\n")
         affiche_arbre_rec(a.droit, file)
+    
+    return
 
 
 
 
-def affiche_arbre(a,level=0):
-    file = open("./output/arbres.dot", "w")
+def affiche_arbre(a, path = None):
+    if not path:
+        path = "./output/arbres.dot"
+    
+    file = open(path, "w")
     file.write("digraph arbre {\n")
     affiche_arbre_rec(a, file)
     
