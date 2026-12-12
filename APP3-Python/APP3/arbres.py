@@ -43,11 +43,11 @@ def affiche_arbre_rec(a:Noeud, file):
 
 
 
-def affiche_arbre(a, path = None):
-    if not path:
-        path = "./output/arbres.dot"
+def affiche_arbre(a, name = None):
+    if not name:
+        name = "arbres"
     
-    file = open(path, "w")
+    file = open(f"./output/{name}.dot", "w")
     file.write("digraph arbre {\n")
     affiche_arbre_rec(a, file)
     

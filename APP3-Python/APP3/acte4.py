@@ -11,10 +11,10 @@ from common_test import *
 # selon vos besoins
 
 # Passer cette variable à True pour lancer tous les tests de l'acte
-do_all_test = False
+do_all_test = True
 
 # Ecrire en dur le nom de fichier à tester
-nomfichier = "./tests_acte4/acte4_arbre-simple.test_2"
+nomfichier = "./tests_acte4/acte4_juste-chat.test_0"
 
 def help():
     print ("Usage: ", sys.argv[0], " [-d] <file>")

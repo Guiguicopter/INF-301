@@ -65,8 +65,8 @@ def recherche_espece(a, s):
         return
     
     if result[0]:
-        print("Result : ", result)
         result[1].reverse()
+        print("Result : ", result)
         return result[1]
 
     return
@@ -133,25 +133,59 @@ def afficher_par_niveau(a):
 
 
 # ACTE IV
-# =======
+# ===========================================================================================================================
 
-def dernier_carac_commun(a : Arbre, especes : Sequence):
+def liste_caracs_espece_rec(a:Noeud, s):
+    if a.valeur == s and not a.gauche and not a.droit:
+        return True, []
+    
+    if a.gauche:
+        gauche = liste_caracs_espece_rec(a.gauche, s)
+        if gauche[0]:
+            gauche[1].append(False)
+            return gauche
+
+    if a.droit:
+        droit = liste_caracs_espece_rec(a.droit, s)
+        if droit[0]:
+            droit[1].append(True)
+            return droit
+
+    return False, []
+
+
+
+def liste_caracs_espece(a, s):
+    if a:
+        result = liste_caracs_espece_rec(a, s)
+    else:
+        return
+    
+    if result[0]:
+        result[1].reverse()
+        # print("Result : ", result)
+        return result[1]
+
+    return
+
+
+def carac_commun(a : Arbre, especes : Sequence):
     if not especes.tete:
         print("especes est vide")
-        return []
+        return False
     
     cel = especes.tete
-    liste_carac = recherche_espece(a, cel.valeur)
+    liste_carac = liste_caracs_espece(a, cel.valeur)
 
     commun = liste_carac
     cel = cel.suivant
 
     while cel and commun!=[]:
-        print(commun)
+        # print(commun)
     
-        liste_carac = recherche_espece(a, cel.valeur)
+        liste_carac = liste_caracs_espece(a, cel.valeur)
         i=0
-        while commun[i] == liste_carac[i] and i < max(len(commun), len(liste_carac)):
+        while i < min(len(commun), len(liste_carac)) and commun[i] == liste_carac[i]:
             i+=1
         
         commun = commun[:i]
@@ -159,17 +193,64 @@ def dernier_carac_commun(a : Arbre, especes : Sequence):
     return commun
 
 
-def transformer_liste_seq(liste):
-    seq = Sequence()
-    cel = seq.tete
-    for i in liste:
-        cel = Noeud(i)
-        cel = cel.suivant
-    return seq
+
+def obtenir_sous_arbre(a:Arbre, caracs:Cellule)->Arbre:
+    if caracs == None:
+        return a
+    
+    if caracs.valeur:
+        return obtenir_sous_arbre(a.droit, caracs.suivant)
+    
+    return obtenir_sous_arbre(a.gauche, caracs.suivant)
+
+
+def obtenir_noeud_insertion(a:Arbre, caracs:Cellule, taille):
+    if caracs == None:
+        return a
+
+    if taille == analyse_arbre(a)[0]:
+        return a
+    
+    if caracs.valeur:
+        return obtenir_noeud_insertion(a.droit, caracs.suivant, taille)
+    
+    return obtenir_noeud_insertion(a.gauche, caracs.suivant, taille)
+
 
 
 def ajouter_carac(a : Arbre, carac, especes : Sequence):
+    # print("Ajout : ", carac)
+    # especes.afficher()
+    affiche_arbre(a, "acte4D")
 
-    print(dernier_carac_commun(a, especes))
+    commun = carac_commun(a, especes)
+    # print(commun)
 
-    return a, True
+    if commun == False:
+        return a, False
+
+    seq_commun = Sequence()
+    seq_commun.from_list(commun)
+    # seq_commun.afficher()
+
+    if seq_commun:
+        sous_arbre = obtenir_sous_arbre(a, seq_commun.tete)
+
+
+    if analyse_arbre(sous_arbre)[0] == especes.taille():
+        noeud_insertion = obtenir_noeud_insertion(a, seq_commun.tete, especes.taille())
+        tmp = Arbre(noeud_insertion.valeur)
+        tmp.gauche = noeud_insertion.gauche
+        tmp.droit = noeud_insertion.droit
+        noeud_insertion.droit = tmp
+        noeud_insertion.gauche = None
+        noeud_insertion.valeur = carac
+        affiche_arbre(noeud_insertion, "sous_arbre")
+        affiche_arbre(a, "acte4F")
+        return a, True
+
+    else:
+        possible = False
+        print(f"Ne peut ajouter {carac}: ne forme pas un sous-arbre.")
+        affiche_arbre(a, "acte4F")
+        return a, False

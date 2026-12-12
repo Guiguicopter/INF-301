@@ -62,10 +62,18 @@ class Sequence:
             cel = cel.suivant
         print("None")
 
-    def contient(self, valeur): # merci
+    def contient(self, valeur):
         cel = self.tete
         while cel is not None:
             if (cel.valeur == valeur):
                 return True
             cel = cel.suivant
         return False
+
+    def taille(self):
+        cel = self.tete
+        l = 0
+        while cel is not None:
+            l += 1
+            cel = cel.suivant
+        return l
